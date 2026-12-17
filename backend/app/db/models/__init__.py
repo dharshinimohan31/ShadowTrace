@@ -2,6 +2,7 @@
 
 from app.db.models.alerts import Alert
 from app.db.models.auth import AuditLog, Role, User, UserSession
+from app.db.models.correlation import IncidentRelationship
 from app.db.models.events import (
     Account,
     Device,
@@ -22,6 +23,7 @@ __all__ = [
     "Device",
     "IPAddress",
     "ImportedDataset",
+    "IncidentRelationship",
     "MemoryReference",
     "ModelExecution",
     "Resource",
