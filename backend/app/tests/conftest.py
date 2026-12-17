@@ -16,6 +16,7 @@ os.environ.setdefault(
     "postgresql+psycopg://shadowtrace:shadowtrace_dev@localhost:5432/shadowtrace_test",
 )
 
+from app.core.rate_limit import rate_limiter  # noqa: E402
 from app.db.base import Base  # noqa: E402
 import app.db.models  # noqa: E402, F401
 from app.db.session import dispose_engine, get_db_session  # noqa: E402
@@ -41,6 +42,7 @@ async def db_session() -> AsyncGenerator[AsyncSession, None]:
             yield session
 
     app.dependency_overrides[get_db_session] = _override_get_db
+    rate_limiter.reset()
 
     async with session_factory() as session:
         yield session
