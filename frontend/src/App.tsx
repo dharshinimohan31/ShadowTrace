@@ -7,6 +7,7 @@ import { LandingPage } from "./pages/LandingPage";
 import { LoginPage } from "./pages/LoginPage";
 import { SystemHealthPage } from "./pages/SystemHealthPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { EventExplorerPage } from "./pages/EventExplorerPage";
 import { ModulePlaceholderPage } from "./pages/ModulePlaceholderPage";
 
 const queryClient = new QueryClient({
@@ -45,16 +46,7 @@ export function App() {
                   />
                 }
               />
-              <Route
-                path="events"
-                element={
-                  <ModulePlaceholderPage
-                    title="Security Event Explorer"
-                    milestone="Milestone 4"
-                    description="Upload CSV/JSON identity logs, inspect normalized events, verify duplicate handling, and download synthetic sample datasets."
-                  />
-                }
-              />
+              <Route path="events" element={<EventExplorerPage />} />
               <Route
                 path="investigations"
                 element={
