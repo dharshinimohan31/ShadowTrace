@@ -13,7 +13,8 @@ import { InvestigationWorkspacePage } from "./pages/InvestigationWorkspacePage";
 import { CaseManagementPage } from "./pages/CaseManagementPage";
 import { ThreatGraphPage } from "./pages/ThreatGraphPage";
 import { MemoryEvolutionPage } from "./pages/MemoryEvolutionPage";
-import { ModulePlaceholderPage } from "./pages/ModulePlaceholderPage";
+import { OverviewDashboardPage } from "./pages/OverviewDashboardPage";
+import { ReportsPage } from "./pages/ReportsPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -41,31 +42,13 @@ export function App() {
               }
             >
               <Route index element={<Navigate to="/app/overview" replace />} />
-              <Route
-                path="overview"
-                element={
-                  <ModulePlaceholderPage
-                    title="SOC Overview Dashboard"
-                    milestone="Milestone 12"
-                    description="Real-time PostgreSQL event metrics, risk distribution, detection trends, memory recall indicators, and high-priority investigations."
-                  />
-                }
-              />
+              <Route path="overview" element={<OverviewDashboardPage />} />
               <Route path="events" element={<EventExplorerPage />} />
               <Route path="investigations" element={<InvestigationWorkspacePage />} />
               <Route path="threat-graph" element={<ThreatGraphPage />} />
               <Route path="memory" element={<MemoryEvolutionPage />} />
               <Route path="cases" element={<CaseManagementPage />} />
-              <Route
-                path="reports"
-                element={
-                  <ModulePlaceholderPage
-                    title="Investigation Reports"
-                    milestone="Milestone 12"
-                    description="Generate clean, printable PDF incident reports separating observed facts, deterministic rules, AI hypotheses, and analyst findings."
-                  />
-                }
-              />
+              <Route path="reports" element={<ReportsPage />} />
               <Route path="ai-workspace" element={<AIWorkspacePage />} />
               <Route path="health" element={<SystemHealthPage />} />
               <Route path="settings" element={<SettingsPage />} />
