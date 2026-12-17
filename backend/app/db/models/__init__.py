@@ -10,6 +10,7 @@ from app.db.models.events import (
     Resource,
     SecurityEvent,
 )
+from app.db.models.memory import MemoryReference
 from app.db.models.settings import AppSetting
 
 __all__ = [
@@ -20,6 +21,7 @@ __all__ = [
     "Device",
     "IPAddress",
     "ImportedDataset",
+    "MemoryReference",
     "Resource",
     "Role",
     "SecurityEvent",
