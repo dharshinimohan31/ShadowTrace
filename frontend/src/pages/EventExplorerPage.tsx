@@ -6,6 +6,7 @@ import {
   Download,
   FileUp,
   Search,
+  ShieldAlert,
   Sparkles,
   X,
 } from "lucide-react";
@@ -16,9 +17,11 @@ import {
   loadSampleDataset,
   uploadEventsDataset,
 } from "../api/events";
+import { fetchAlerts, runDetectionEngine } from "../api/detection";
 import { CyberButton } from "../components/ui/CyberButton";
 import { NeonCard } from "../components/ui/NeonCard";
 import type { DatasetImportResponse, SecurityEventItem } from "../types/events";
+import type { DetectionRunResponse } from "../types/detection";
 
 export function EventExplorerPage() {
   const queryClient = useQueryClient();
@@ -30,6 +33,7 @@ export function EventExplorerPage() {
 
   const [isSyntheticUpload, setIsSyntheticUpload] = useState(true);
   const [lastImport, setLastImport] = useState<DatasetImportResponse | null>(null);
+  const [lastDetection, setLastDetection] = useState<DetectionRunResponse | null>(null);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<SecurityEventItem | null>(null);
 
@@ -47,6 +51,22 @@ export function EventExplorerPage() {
   const historyQuery = useQuery({
     queryKey: ["import-history"],
     queryFn: fetchImportHistory,
+  });
+
+  const alertsQuery = useQuery({
+    queryKey: ["deterministic-alerts"],
+    queryFn: () => fetchAlerts(15, 0),
+  });
+
+  const detectionMutation = useMutation({
+    mutationFn: runDetectionEngine,
+    onSuccess: (data) => {
+      setLastDetection(data);
+      void queryClient.invalidateQueries({ queryKey: ["deterministic-alerts"] });
+    },
+    onError: (err) => {
+      setUploadError(err instanceof Error ? err.message : "Detection run failed.");
+    },
   });
 
   const uploadMutation = useMutation({
@@ -132,6 +152,15 @@ export function EventExplorerPage() {
             onClick={() => sampleLoadMutation.mutate("wave2")}
           >
             Load Synthetic Wave 2
+          </CyberButton>
+          <CyberButton
+            variant="primary"
+            size="sm"
+            disabled={detectionMutation.isPending}
+            onClick={() => detectionMutation.mutate()}
+          >
+            <ShieldAlert className="h-3.5 w-3.5" />
+            {detectionMutation.isPending ? "Evaluating..." : "Run Detection"}
           </CyberButton>
         </div>
       </div>
@@ -400,6 +429,54 @@ export function EventExplorerPage() {
           </NeonCard>
         )}
       </div>
+
+      {/* Deterministic Alerts Preview */}
+      <NeonCard className="p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <ShieldAlert className="h-5 w-5 text-[#FF1685]" />
+            <h2 className="font-heading text-base font-bold uppercase tracking-wider">
+              Deterministic Detection Alerts ({alertsQuery.data?.total ?? 0})
+            </h2>
+          </div>
+          {lastDetection && (
+            <span className="text-xs text-cyan-300">
+              Evaluated {lastDetection.events_evaluated} events •{" "}
+              {lastDetection.new_alerts_created} new alert(s) •{" "}
+              {lastDetection.duplicate_alerts_skipped} skipped
+            </span>
+          )}
+        </div>
+
+        {alertsQuery.data && alertsQuery.data.items.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {alertsQuery.data.items.slice(0, 6).map((alert) => (
+              <div
+                key={alert.id}
+                className="rounded-lg border border-white/10 bg-[#07070D] p-3.5 space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-heading font-bold uppercase tracking-wider text-[#F8F5FA]">
+                    {alert.username} • {alert.rule_name}
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[#FF1685]/20 border border-[#FF1685]/45 text-[10px] font-heading uppercase text-[#FF5EB5]">
+                    Risk {alert.risk_score} ({alert.severity})
+                  </span>
+                </div>
+                <p className="text-xs text-[#A7A1AE]">{alert.reason}</p>
+                <div className="text-[11px] text-[#6F6978]">
+                  Confidence: {Math.round(alert.evidence_confidence * 100)}% • Verdict:{" "}
+                  {alert.analyst_verdict}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-xs text-[#6F6978]">
+            No alerts generated yet. Ingest events and click Run Detection to evaluate identity rules.
+          </p>
+        )}
+      </NeonCard>
 
       {/* Import History */}
       <NeonCard className="p-5 overflow-x-auto">

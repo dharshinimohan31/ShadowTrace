@@ -1,5 +1,6 @@
 """ORM models package."""
 
+from app.db.models.alerts import Alert
 from app.db.models.auth import AuditLog, Role, User, UserSession
 from app.db.models.events import (
     Account,
@@ -13,6 +14,7 @@ from app.db.models.settings import AppSetting
 
 __all__ = [
     "Account",
+    "Alert",
     "AppSetting",
     "AuditLog",
     "Device",

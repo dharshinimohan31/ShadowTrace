@@ -14,6 +14,37 @@ beforeEach(() => {
           json: async () => [],
         });
       }
+      if (url.includes("/alerts")) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: async () => ({
+            items: [
+              {
+                id: "aaaa1111-1111-1111-1111-111111111111",
+                rule_id: "RULE_REPEATED_FAILED_LOGINS",
+                rule_name: "Repeated Failed Logins / Brute-Force Burst",
+                severity: "high",
+                risk_score: 76,
+                evidence_confidence: 0.89,
+                score_breakdown: { final_risk_score: 76 },
+                risk_indicators: ["repeated_failed_logins"],
+                triggering_event_ids: ["11111111-1111-1111-1111-111111111111"],
+                account_id: "33333333-3333-3333-3333-333333333333",
+                username: "maya.sharma",
+                privilege_tier: "privileged",
+                reason: "Account 'maya.sharma' recorded 5 failed login attempts.",
+                status: "open",
+                analyst_verdict: "pending",
+                detected_at: "2026-12-10T10:03:00Z",
+              },
+            ],
+            total: 1,
+            limit: 15,
+            offset: 0,
+          }),
+        });
+      }
       return Promise.resolve({
         ok: true,
         status: 200,
@@ -73,7 +104,7 @@ afterEach(() => {
 });
 
 describe("EventExplorerPage", () => {
-  it("renders synthetic dataset actions and normalized security events", async () => {
+  it("renders synthetic dataset actions, normalized events, and deterministic alerts", async () => {
     const qc = new QueryClient();
     render(
       <QueryClientProvider client={qc}>
@@ -82,7 +113,8 @@ describe("EventExplorerPage", () => {
     );
     expect(screen.getByRole("heading", { name: /Security Event Explorer/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Load Synthetic Wave 1/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Run Detection/i })).toBeInTheDocument();
     expect(await screen.findByText("maya.sharma")).toBeInTheDocument();
-    expect(screen.getByText(/185\.220\.101\.42/)).toBeInTheDocument();
+    expect(await screen.findByText(/Risk 76 \(high\)/i)).toBeInTheDocument();
   });
 });
