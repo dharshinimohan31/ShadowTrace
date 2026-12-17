@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AppShell } from "./components/layout/AppShell";
-import { LandingStubPage } from "./pages/LandingStubPage";
+import { LandingPage } from "./pages/LandingPage";
 import { SystemHealthPage } from "./pages/SystemHealthPage";
 
 const queryClient = new QueryClient({
@@ -18,9 +18,9 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
-          <Route element={<AppShell />}>
-            <Route path="/" element={<LandingStubPage />} />
-            <Route path="/app/health" element={<SystemHealthPage />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/app" element={<AppShell />}>
+            <Route path="health" element={<SystemHealthPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

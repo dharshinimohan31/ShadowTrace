@@ -2,12 +2,13 @@
   --st-bg-primary: #050509;
   --st-bg-secondary: #0a0a12;
   --st-bg-panel: #101019;
-  --st-bg-elevated: #161624;
+  --st-bg-elevated: #171726;
 
   --st-accent-primary: #ff1685;
   --st-accent-secondary: #d82a83;
   --st-accent-highlight: #ff5eb5;
   --st-accent-crimson: #9e0b48;
+  --st-accent-crimson-deep: #4e0624;
   --st-accent-violet: #8a43ff;
 
   --st-text-primary: #f8f5fa;
@@ -23,6 +24,7 @@
   --st-status-critical: #ff2a6d;
 
   --st-font-display: "Orbitron", system-ui, sans-serif;
+  --st-font-condensed: "Barlow Condensed", "Rajdhani", system-ui, sans-serif;
   --st-font-heading: "Rajdhani", system-ui, sans-serif;
   --st-font-body: "Inter", system-ui, sans-serif;
 }
