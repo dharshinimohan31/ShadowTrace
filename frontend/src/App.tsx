@@ -11,6 +11,8 @@ import { EventExplorerPage } from "./pages/EventExplorerPage";
 import { AIWorkspacePage } from "./pages/AIWorkspacePage";
 import { InvestigationWorkspacePage } from "./pages/InvestigationWorkspacePage";
 import { CaseManagementPage } from "./pages/CaseManagementPage";
+import { ThreatGraphPage } from "./pages/ThreatGraphPage";
+import { MemoryEvolutionPage } from "./pages/MemoryEvolutionPage";
 import { ModulePlaceholderPage } from "./pages/ModulePlaceholderPage";
 
 const queryClient = new QueryClient({
@@ -51,26 +53,8 @@ export function App() {
               />
               <Route path="events" element={<EventExplorerPage />} />
               <Route path="investigations" element={<InvestigationWorkspacePage />} />
-              <Route
-                path="threat-graph"
-                element={
-                  <ModulePlaceholderPage
-                    title="Threat Intelligence Graph"
-                    milestone="Milestone 11"
-                    description="Interactive React Flow graph connecting accounts, devices, IPs, resources, and correlated incidents from backend evidence."
-                  />
-                }
-              />
-              <Route
-                path="memory"
-                element={
-                  <ModulePlaceholderPage
-                    title="Memory Evolution Lab"
-                    milestone="Milestone 11"
-                    description="Inspect real Hindsight memory banks, provenance, cross-investigation recalls, analyst feedback loops, and supersession history."
-                  />
-                }
-              />
+              <Route path="threat-graph" element={<ThreatGraphPage />} />
+              <Route path="memory" element={<MemoryEvolutionPage />} />
               <Route path="cases" element={<CaseManagementPage />} />
               <Route
                 path="reports"
