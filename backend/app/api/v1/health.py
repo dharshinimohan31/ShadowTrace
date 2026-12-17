@@ -8,6 +8,8 @@ from fastapi import APIRouter
 
 from app.core.config import get_settings
 from app.db.session import check_database_health
+from app.integrations.hindsight.client import get_hindsight_adapter
+from app.integrations.llm.providers import get_llm_adapter
 from app.schemas.health import HealthResponse, ServiceProbe
 
 router = APIRouter(prefix="/health", tags=["Health"])
@@ -59,28 +61,16 @@ async def _probe_hindsight(checked_at: datetime) -> ServiceProbe:
         )
 
 
-def _probe_llm(checked_at: datetime) -> ServiceProbe:
-    """Report current LLM adapter configuration status."""
-    settings = get_settings()
-    if settings.LLM_PROVIDER == "none":
-        return ServiceProbe(
-            name="llm",
-            status="unconfigured",
-            checked_at=checked_at,
-            detail="No LLM provider configured (deterministic mode active).",
-        )
-    if settings.LLM_PROVIDER == "groq" and not settings.LLM_API_KEY:
-        return ServiceProbe(
-            name="llm",
-            status="unconfigured",
-            checked_at=checked_at,
-            detail="Groq selected but LLM_API_KEY is not set.",
-        )
+async def _probe_llm(checked_at: datetime) -> ServiceProbe:
+    """Execute genuine live LLM adapter health check."""
+    adapter = get_llm_adapter()
+    result = await adapter.health_check()
     return ServiceProbe(
         name="llm",
-        status="healthy",
+        status=result.status,  # type: ignore[arg-type]
         checked_at=checked_at,
-        detail=f"Configured provider={settings.LLM_PROVIDER}, model={settings.LLM_MODEL}",
+        latency_ms=result.latency_ms,
+        detail=result.detail,
     )
 
 
@@ -103,7 +93,7 @@ async def get_health() -> HealthResponse:
     )
 
     hindsight_probe = await _probe_hindsight(now)
-    llm_probe = _probe_llm(now)
+    llm_probe = await _probe_llm(now)
 
     overall_status: str
     if not db_ok:

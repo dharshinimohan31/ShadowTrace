@@ -7,6 +7,7 @@ from app.api.v1.auth import router as auth_router
 from app.api.v1.detection import router as detection_router
 from app.api.v1.events import router as events_router
 from app.api.v1.health import router as health_router
+from app.api.v1.llm import router as llm_router
 from app.api.v1.memory import router as memory_router
 from app.api.v1.users import router as users_router
 
@@ -18,3 +19,4 @@ api_v1_router.include_router(audit_router)
 api_v1_router.include_router(events_router)
 api_v1_router.include_router(detection_router)
 api_v1_router.include_router(memory_router)
+api_v1_router.include_router(llm_router)
