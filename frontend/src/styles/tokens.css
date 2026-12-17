@@ -1,0 +1,28 @@
+:root {
+  --st-bg-primary: #050509;
+  --st-bg-secondary: #0a0a12;
+  --st-bg-panel: #101019;
+  --st-bg-elevated: #161624;
+
+  --st-accent-primary: #ff1685;
+  --st-accent-secondary: #d82a83;
+  --st-accent-highlight: #ff5eb5;
+  --st-accent-crimson: #9e0b48;
+  --st-accent-violet: #8a43ff;
+
+  --st-text-primary: #f8f5fa;
+  --st-text-secondary: #a7a1ae;
+  --st-text-muted: #6f6978;
+
+  --st-border-subtle: rgba(255, 22, 133, 0.22);
+  --st-border-strong: rgba(255, 22, 133, 0.55);
+  --st-border-muted: rgba(255, 255, 255, 0.08);
+
+  --st-status-healthy: #22d3ee;
+  --st-status-warning: #f59e0b;
+  --st-status-critical: #ff2a6d;
+
+  --st-font-display: "Orbitron", system-ui, sans-serif;
+  --st-font-heading: "Rajdhani", system-ui, sans-serif;
+  --st-font-body: "Inter", system-ui, sans-serif;
+}

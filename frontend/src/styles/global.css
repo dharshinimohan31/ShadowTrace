@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body {
+    background-color: var(--st-bg-primary);
+    color: var(--st-text-primary);
+    font-family: var(--st-font-body);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.font-display {
+  font-family: var(--st-font-display);
+}
+
+.font-heading {
+  font-family: var(--st-font-heading);
+}
+
+.st-panel {
+  background: linear-gradient(145deg, rgba(16, 16, 25, 0.92), rgba(10, 10, 18, 0.96));
+  border: 1px solid var(--st-border-subtle);
+  box-shadow: 0 0 24px rgba(255, 22, 133, 0.08);
+}
+
+.st-glow-btn {
+  background: var(--st-accent-primary);
+  color: var(--st-text-primary);
+  box-shadow: 0 0 20px rgba(255, 22, 133, 0.45);
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.st-glow-btn:hover {
+  background: var(--st-accent-highlight);
+  box-shadow: 0 0 28px rgba(255, 94, 181, 0.65);
+  transform: translateY(-1px);
+}
