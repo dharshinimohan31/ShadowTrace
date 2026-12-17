@@ -11,6 +11,14 @@ from app.db.models.events import (
     Resource,
     SecurityEvent,
 )
+from app.db.models.investigations import (
+    AnalystFeedback,
+    Case,
+    CaseInvestigation,
+    EvidenceItem,
+    Investigation,
+    InvestigationFinding,
+)
 from app.db.models.llm import ModelExecution
 from app.db.models.memory import MemoryReference
 from app.db.models.settings import AppSetting
@@ -18,12 +26,18 @@ from app.db.models.settings import AppSetting
 __all__ = [
     "Account",
     "Alert",
+    "AnalystFeedback",
     "AppSetting",
     "AuditLog",
+    "Case",
+    "CaseInvestigation",
     "Device",
+    "EvidenceItem",
     "IPAddress",
     "ImportedDataset",
     "IncidentRelationship",
+    "Investigation",
+    "InvestigationFinding",
     "MemoryReference",
     "ModelExecution",
     "Resource",

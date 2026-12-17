@@ -8,6 +8,7 @@ import { LoginPage } from "./pages/LoginPage";
 import { SystemHealthPage } from "./pages/SystemHealthPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { EventExplorerPage } from "./pages/EventExplorerPage";
+import { AIWorkspacePage } from "./pages/AIWorkspacePage";
 import { ModulePlaceholderPage } from "./pages/ModulePlaceholderPage";
 
 const queryClient = new QueryClient({
@@ -97,16 +98,7 @@ export function App() {
                   />
                 }
               />
-              <Route
-                path="ai-workspace"
-                element={
-                  <ModulePlaceholderPage
-                    title="AI Investigation Workspace"
-                    milestone="Milestone 9"
-                    description="Evidence-grounded conversational investigation assistant backed by PostgreSQL records, correlation links, and Hindsight memory."
-                  />
-                }
-              />
+              <Route path="ai-workspace" element={<AIWorkspacePage />} />
               <Route path="health" element={<SystemHealthPage />} />
               <Route path="settings" element={<SettingsPage />} />
             </Route>
