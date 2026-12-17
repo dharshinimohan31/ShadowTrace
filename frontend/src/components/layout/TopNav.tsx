@@ -61,11 +61,11 @@ export function TopNav() {
 
         {/* Right Actions */}
         <div className="hidden sm:flex items-center gap-3">
-          <CyberButton to="/app/health" variant="outline" size="sm">
+          <CyberButton to="/login" variant="outline" size="sm">
             <Lock className="h-3.5 w-3.5 text-[#FF5EB5]" />
             Login
           </CyberButton>
-          <CyberButton to="/app/health" variant="primary" size="sm">
+          <CyberButton to="/app/overview" variant="primary" size="sm">
             Launch Platform
             <ArrowRight className="h-3.5 w-3.5" />
           </CyberButton>
@@ -96,10 +96,10 @@ export function TopNav() {
             </a>
           ))}
           <div className="pt-3 border-t border-white/10 flex flex-wrap gap-3">
-            <CyberButton to="/app/health" variant="outline" size="sm">
+            <CyberButton to="/login" variant="outline" size="sm">
               Login
             </CyberButton>
-            <CyberButton to="/app/health" variant="primary" size="sm">
+            <CyberButton to="/app/overview" variant="primary" size="sm">
               Launch Platform
               <ArrowRight className="h-3.5 w-3.5" />
             </CyberButton>

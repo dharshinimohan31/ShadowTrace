@@ -136,7 +136,7 @@ export function LandingPage() {
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <CyberButton to="/app/health" variant="primary" size="md">
+                    <CyberButton to="/app/investigations" variant="primary" size="md">
                       Launch Investigation
                       <ArrowRight className="h-4 w-4" />
                     </CyberButton>
