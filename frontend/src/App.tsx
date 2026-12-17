@@ -9,6 +9,8 @@ import { SystemHealthPage } from "./pages/SystemHealthPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { EventExplorerPage } from "./pages/EventExplorerPage";
 import { AIWorkspacePage } from "./pages/AIWorkspacePage";
+import { InvestigationWorkspacePage } from "./pages/InvestigationWorkspacePage";
+import { CaseManagementPage } from "./pages/CaseManagementPage";
 import { ModulePlaceholderPage } from "./pages/ModulePlaceholderPage";
 
 const queryClient = new QueryClient({
@@ -48,16 +50,7 @@ export function App() {
                 }
               />
               <Route path="events" element={<EventExplorerPage />} />
-              <Route
-                path="investigations"
-                element={
-                  <ModulePlaceholderPage
-                    title="Investigation Workspace"
-                    milestone="Milestone 10"
-                    description="Review deterministic rule hits, retrieved Hindsight memories, Cyber LLM hypotheses, and record analyst verdicts."
-                  />
-                }
-              />
+              <Route path="investigations" element={<InvestigationWorkspacePage />} />
               <Route
                 path="threat-graph"
                 element={
@@ -78,16 +71,7 @@ export function App() {
                   />
                 }
               />
-              <Route
-                path="cases"
-                element={
-                  <ModulePlaceholderPage
-                    title="Case Management"
-                    milestone="Milestone 10"
-                    description="Track SOC cases across New, Investigating, Awaiting Review, Confirmed, False Positive, and Resolved states with audit logs."
-                  />
-                }
-              />
+              <Route path="cases" element={<CaseManagementPage />} />
               <Route
                 path="reports"
                 element={

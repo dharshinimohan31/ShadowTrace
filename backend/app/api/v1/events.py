@@ -158,6 +158,32 @@ async def load_sample_dataset(
     )
 
 
+@router.get("/accounts/list")
+async def list_accounts_summary(
+    _user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db_session),
+) -> list[dict[str, object]]:
+    """List normalized accounts available for investigation."""
+    from sqlalchemy import select
+    from app.db.models.events import Account
+
+    accounts = list(
+        (await db.execute(select(Account).order_by(Account.sensitivity_score.desc(), Account.username.asc())))
+        .scalars()
+        .all()
+    )
+    return [
+        {
+            "id": str(a.id),
+            "username": a.username,
+            "department": a.department,
+            "privilege_tier": a.privilege_tier,
+            "sensitivity_score": a.sensitivity_score,
+        }
+        for a in accounts
+    ]
+
+
 @router.get("/{event_id}", response_model=SecurityEventItem)
 async def get_event_detail(
     event_id: uuid.UUID,

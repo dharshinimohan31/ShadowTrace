@@ -5,6 +5,7 @@ from fastapi import APIRouter
 from app.api.v1.ai_workspace import router as ai_workspace_router
 from app.api.v1.audit import router as audit_router
 from app.api.v1.auth import router as auth_router
+from app.api.v1.cases import router as cases_router
 from app.api.v1.correlation import router as correlation_router
 from app.api.v1.detection import router as detection_router
 from app.api.v1.events import router as events_router
@@ -26,3 +27,4 @@ api_v1_router.include_router(llm_router)
 api_v1_router.include_router(correlation_router)
 api_v1_router.include_router(investigations_router)
 api_v1_router.include_router(ai_workspace_router)
+api_v1_router.include_router(cases_router)
