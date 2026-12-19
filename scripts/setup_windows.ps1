@@ -14,7 +14,15 @@ if (-not (Test-Path "$Root\backend\.env")) {
 
 if (-not (Test-Path "$Root\backend\.venv\Scripts\python.exe")) {
     Write-Host "Creating Python 3.12 virtual environment..."
-    python -m venv "$Root\backend\.venv"
+    $pyLauncher = Get-Command py -ErrorAction SilentlyContinue
+    if ($pyLauncher) {
+        & py -3.12 -m venv "$Root\backend\.venv"
+        if ($LASTEXITCODE -ne 0) {
+            python -m venv "$Root\backend\.venv"
+        }
+    } else {
+        python -m venv "$Root\backend\.venv"
+    }
 }
 
 Write-Host "Installing Python backend dependencies..."
@@ -31,7 +39,7 @@ try {
 Write-Host "Installing frontend dependencies..."
 Push-Location "$Root\frontend"
 try {
-    npm install
+    npm.cmd install
 } finally {
     Pop-Location
 }

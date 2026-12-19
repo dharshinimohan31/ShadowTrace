@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Briefcase, History, PlusCircle, ShieldCheck } from "lucide-react";
 import { attachEvidenceToCase, createCase, fetchCases, updateCase } from "../api/cases";
@@ -68,6 +68,19 @@ export function CaseManagementPage() {
 
   const activeCase =
     casesQuery.data?.find((c) => c.id === selectedCaseId) ?? casesQuery.data?.[0];
+
+  useEffect(() => {
+    if (activeCase) {
+      setStatusUpdate((activeCase.status as CaseStatus) || "investigating");
+      setRemediationNotes(activeCase.remediation_notes ?? "");
+      setResolutionSummary(activeCase.resolution_summary ?? "");
+    }
+  }, [
+    activeCase?.id,
+    activeCase?.status,
+    activeCase?.remediation_notes,
+    activeCase?.resolution_summary,
+  ]);
 
   function handleCreate(e: FormEvent) {
     e.preventDefault();

@@ -107,7 +107,7 @@ export function OverviewDashboardPage() {
                 </p>
               ) : (
                 <div className="h-64">
-                  <ResponsiveContainer width="100%" height="100%">
+                  <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 600, height: 256 }}>
                     <AreaChart data={data.activity_trends}>
                       <CartesianGrid stroke="rgba(255,255,255,0.06)" />
                       <XAxis dataKey="bucket" stroke="#A7A1AE" fontSize={11} />
@@ -149,7 +149,7 @@ export function OverviewDashboardPage() {
                 Alert Risk Distribution
               </h2>
               <div className="h-64">
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 420, height: 256 }}>
                   <BarChart data={data.risk_distribution}>
                     <CartesianGrid stroke="rgba(255,255,255,0.06)" />
                     <XAxis dataKey="severity" stroke="#A7A1AE" fontSize={11} />

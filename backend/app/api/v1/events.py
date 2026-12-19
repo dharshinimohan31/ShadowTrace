@@ -52,7 +52,7 @@ async def upload_events_dataset(
     content = await file.read(max_bytes + 1)
     if len(content) > max_bytes:
         raise HTTPException(
-            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            status_code=getattr(status, "HTTP_413_CONTENT_TOO_LARGE", 413),
             detail=f"File exceeds maximum allowed upload limit of {settings.MAX_UPLOAD_MB} MB.",
         )
 
